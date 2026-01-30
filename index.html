@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maslah Muktar | Video Editor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6C63FF;
+            /* Purple-ish blue */
+            --accent-color: #00D2FF;
+            /* Cyan */
+            --bg-color: #0B0B0E;
+            --text-color: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(108, 99, 255, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.08) 0%, transparent 25%);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 5%;
+            position: absolute;
+            /* Overlay on hero */
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links li a {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .nav-links li a:hover {
+            color: #fff;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+        }
+
+        /* Hero Section */
+        header {
+            padding: 160px 20px 100px;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at 50% 0%, rgba(108, 99, 255, 0.15), transparent 60%);
+        }
+
+        header img {
+            width: 80px;
+            margin-bottom: 30px;
+            mix-blend-mode: screen;
+            /* Keep this to blend the logo */
+            opacity: 0.9;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 900px;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #00C6FF, #0072FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 10px;
+            max-width: 600px;
+            font-weight: 400;
+        }
+
+        /* Buttons */
+        .cta-buttons {
+            margin-top: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-color) 0%, #4facfe 100%);
+            border: none;
+            color: white;
+            box-shadow: 0 0 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 35px rgba(79, 172, 254, 0.6);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.05);
+            /* Slight fill */
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            text-align: left;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            bottom: -10px;
+            left: 0;
+            background: linear-gradient(90deg, var(--accent-color), transparent);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background: #121216;
+            /* Slightly lighter than bg */
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 24px;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(108, 99, 255, 0.3);
+            box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .card h3 {
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        iframe {
+            width: 100%;
+            height: 200px;
+            /* Adjusted height */
+            border-radius: 12px;
+            border: none;
+            background: #000;
+        }
+
+        /* Skills */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: #ccc;
+            padding: 10px 20px;
+            border-radius: 50px;
+            /* Capsule shape */
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            background: rgba(108, 99, 255, 0.2);
+            border-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* Contact */
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: #050507;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-logo {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">Maslah Muktar</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact" class="nav-btn">Get Audit</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home">
+        <img src="https://drive.google.com/thumbnail?id=15np2hHOeqjgqCS6D374iicfWjLWpDxAI&sz=s1000" alt="Maslah Logo">
+        <!-- Optional: Add a subtle glow behind text -->
+        <h1>I turn ideas into <span class="gradient-text">engaging videos</span> that people can’t stop watching.</h1>
+        <p>Premium editing solutions for startups, creators, and brands ready to scale.</p>
+
+        <div class="cta-buttons">
+            <a href="https://wa.me/252618469836" target="_blank" class="btn btn-primary">
+                Contact on WhatsApp
+            </a>
+            <a href="mailto:maslahmuktar17@gmail.com" class="btn btn-outline">
+                Gmail
+            </a>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            I’m a professional video editor with 3+ years of experience creating high‑impact content for brands,
+            creators, and businesses.
+            From short‑form viral edits to cinematic long‑form storytelling, I focus on visuals that grab attention and
+            drive results.
+        </p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <h2>Skills</h2>
+        <div class="skills">
+            <span class="skill">Short‑Form Editing</span>
+            <span class="skill">Long‑Form Editing</span>
+            <span class="skill">Color Grading</span>
+            <span class="skill">Promo & Ads</span>
+
+            <span class="skill">Social Media Videos</span>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio">
+        <h2>Portfolio</h2>
+        <div class="grid">
+
+            <div class="card">
+                <h3>Short‑Form (9:16)</h3>
+                <iframe src="https://drive.google.com/file/d/1RXNa8IcQO0v5kmlZ6X84GfKsqBKbSstg/preview"></iframe>
+            </div>
+
+            <div class="card">
+                <h3>Long‑Form (16:9)</h3>
+                <iframe src="https://drive.google.com/file/d/17AQn1yMSzPcNuU2aJ2IjEnGLiM2Fcl2E/preview"></iframe>
+            </div>
+
+            <div class="card">
+                <h3>Promo / Ad</h3>
+                <iframe src="https://drive.google.com/file/d/1CRDCUVyAWOgF8BJzvxC_ZX-_qsMGNZqr/preview"></iframe>
+            </div>
+
+            <div class="card">
+                <h3>Showreel</h3>
+                <iframe src="https://drive.google.com/file/d/1bG-76eC8BhtCDDFEDuN9bIFe1AaXgLX9/preview"></iframe>
+            </div>
+
+            <div class="card">
+                <h3>Color Grading</h3>
+                <iframe src="https://drive.google.com/file/d/17tIUQ4SsV4Q7R2Gcwhpa6BtjrtNcgsKF/preview"></iframe>
+            </div>
+
+            <div class="card">
+                <h3>Ad Shoes</h3>
+                <iframe src="https://drive.google.com/file/d/1uPt_HZ9-uIT-F4RoDmvOTb-wD6tk2TNn/preview"></iframe>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>
+            Let’s work together 👇<br><br>
+            📧 Email: <a href="mailto:maslahmuktar17@gmail.com">maslahmuktar17@gmail.com</a><br>
+            📸 Instagram: <a href="https://instagram.com/maslah.muktar" target="_blank">@maslah.muktar</a><br>
+            💼 LinkedIn: <a href="https://www.linkedin.com/in/maslah-muktar-mohamed-259267232/"
+                target="_blank">linkedin.com/in/maslah-muktar</a><br>
+            🎵 TikTok: <a href="https://tiktok.com/@maslah.edits" target="_blank">@maslah.edits</a>
+        </p>
+    </section>
+
+    <footer>
+        © 2026 Maslah Muktar • Video Editor
+    </footer>
+
+</body>
+
+</html>
